@@ -1,7 +1,7 @@
 name: Build Debug
 
 on:
-  workflow_dispatch:   # permite rodar manualmente pelo botão "Run workflow"
+  workflow_dispatch:
   push:
     branches: [ main ]
 
@@ -18,10 +18,29 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Instalar Rust com targets Android
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - name: Instalar cargo-ndk
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk
+
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Permissão do gradlew
         run: chmod +x gradlew
+
+      - name: Compilar APK debug
+        run: ./gradlew assembleDebug
+
+      - name: Enviar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: ZalithLauncher/build/outputs/apk/debug/*.apk gradlew
 
       - name: Compilar APK debug
         run: ./gradlew assembleDebug
