@@ -1,0 +1,33 @@
+name: Build Debug
+
+on:
+  workflow_dispatch:   # permite rodar manualmente pelo botão "Run workflow"
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Permissão do gradlew
+        run: chmod +x gradlew
+
+      - name: Compilar APK debug
+        run: ./gradlew assembleDebug
+
+      - name: Enviar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: ZalithLauncher/build/outputs/apk/debug/*.apk
