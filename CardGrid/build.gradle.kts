@@ -7,11 +7,12 @@ plugins {
 
 android {
     namespace = "com.movtery.cardgrid"
-      compileSdk {
+    compileSdk {
         version = release(37) {
             minorApiLevel = 2
         }
     }
+
     defaultConfig {
         minSdk = 26
     }
